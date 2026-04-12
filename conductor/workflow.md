@@ -38,6 +38,16 @@ All tasks follow a strict lifecycle:
     -   Read `plan.md`, find the line for the completed task, and update its status from `[~]` to `[x]`.
     -   Write the updated content back to `plan.md`.
 
+### Task Completion and Review
+
+**Trigger:** This protocol is executed immediately after a task is marked as complete in `plan.md`.
+
+1.  **Announce Task Completion:** Inform the user that the task is complete and ready for review.
+2.  **Display Changes:** Show the user the `git diff` of the changes made during the task.
+3.  **Request Review and Commit:** Ask the user to review the changes. If they approve, ask for a commit message or confirmation of a suggested one.
+4.  **Commit Changes:** Upon user approval, stage the changes and create the commit using the provided message.
+5.  **Confirm Commit:** Show the user the output of `git log -n 1` to confirm the commit was successful before proceeding to the next task.
+
 ### Phase Completion Verification and Checkpointing Protocol
 
 **Trigger:** This protocol is executed immediately after the final task in a phase is completed.
